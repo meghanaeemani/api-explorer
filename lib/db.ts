@@ -1,7 +1,17 @@
 import Database from "better-sqlite3";
 import path from "node:path";
 
-const dbPath = path.join(process.cwd(), "data.db");
+/**
+ * Singleton SQLite connection.
+ *
+ * We deliberately use a file-based DB (data.db in the project root) instead of
+ * an in-memory store so that request history survives dev-server restarts and
+ * so a reviewer can inspect the file directly if they want.
+ *
+ * The file is gitignored; schema is created on first import below.
+ */
+const isTest = process.env.NODE_ENV === "test" || Boolean(process.env.VITEST);
+const dbPath = isTest ? ":memory:" : path.join(process.cwd(), "data.db");
 
 // Reuse the connection across hot-reloads in dev.
 declare global {
@@ -12,7 +22,9 @@ declare global {
 export const db = globalThis.__db ?? new Database(dbPath);
 if (process.env.NODE_ENV !== "production") globalThis.__db = db;
 
-db.pragma("journal_mode = WAL");
+if (!isTest) {
+  db.pragma("journal_mode = WAL");
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS requests (

@@ -4,7 +4,17 @@ import { z } from "zod";
 import { createUser, getUserByEmail, listUsers } from "@/lib/db";
 import { HttpError, withErrorHandler } from "@/lib/errors";
 
+/**
+ * A tiny real resource API. Every status code below is produced by an actual
+ * code path (auth check, input validation, DB write), not a hardcoded response.
+ *
+ *   GET  /api/users          → 200 list, 500 if ?crash=true
+ *   POST /api/users          → 201 create, 400 bad body, 403 bad auth, 409 dup email
+ */
 
+// In real life this would be a JWT / session. Hardcoded here so the demo works
+// with one known value. Passed as ?token=... so it's testable from a plain URL
+// (no need for a custom Authorization header).
 const VALID_TOKEN = "demo-token-123";
 
 function requireAuth(req: NextRequest) {

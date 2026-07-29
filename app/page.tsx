@@ -28,7 +28,7 @@ const METHODS: HttpMethod[] = ["GET", "POST"];
 
 export default function Home() {
   const [method, setMethod] = useState<HttpMethod>("GET");
-  const [url, setUrl] = useState("http://localhost:3000/api/mock/200");
+  const [url, setUrl] = useState("http://localhost:3000/api/users");
   const [body, setBody] = useState("");
   const [response, setResponse] = useState<ProxyResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -241,9 +241,8 @@ function StatusPill({ status, small }: { status: number; small?: boolean }) {
             : "bg-neutral-100 text-neutral-600";
   return (
     <span
-      className={`inline-flex items-center rounded px-2 font-mono font-medium ${color} ${
-        small ? "py-0.5 text-xs" : "py-1 text-sm"
-      }`}
+      className={`inline-flex items-center rounded px-2 font-mono font-medium ${color} ${small ? "py-0.5 text-xs" : "py-1 text-sm"
+        }`}
     >
       {status || "—"}
     </span>

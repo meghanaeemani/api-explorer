@@ -5,7 +5,12 @@ import { z } from "zod";
 import { saveRequest } from "@/lib/db";
 import { HttpError, withErrorHandler } from "@/lib/errors";
 
-
+/**
+ * POST /api/proxy
+ *
+ * Executes a GET or POST request against the given URL and returns the
+ * response. Uses axios.get() / axios.post() directly.
+ */
 
 const ProxyInput = z.object({
   method: z.enum(["GET", "POST"]),
